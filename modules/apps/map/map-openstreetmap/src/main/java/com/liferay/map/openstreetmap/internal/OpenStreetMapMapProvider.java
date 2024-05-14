@@ -7,6 +7,7 @@ package com.liferay.map.openstreetmap.internal;
 
 import com.liferay.map.BaseJSPMapProvider;
 import com.liferay.map.MapProvider;
+import com.liferay.map.openstreetmap.configuration.OpenStreetMapSystemConfiguation;
 import com.liferay.portal.kernel.language.Language;
 import com.liferay.portal.kernel.util.ResourceBundleUtil;
 
@@ -60,6 +61,20 @@ public class OpenStreetMapMapProvider extends BaseJSPMapProvider {
 
 	@Override
 	protected void prepareRequest(HttpServletRequest httpServletRequest) {
+
+		String tileURI;
+		try {
+			OpenStreetMapSystemConfiguration configuration;
+			configuration = ConfigurationProviderUtil.getCompanyConfiguration(
+				OpenStreetMapSystemConfiguration.class,
+				PortalUtil.getCompanyId(httpServletRequest));
+			tileURI = configuration.getTileURI()
+		}
+		catch (ConfigurationException configurationException) {
+			tileURI = null;
+		}
+		httpServletRequest.setAttribute("liferay-map:map:openstreetmap:tileuri",
+			tileURI);
 	}
 
 	@Reference

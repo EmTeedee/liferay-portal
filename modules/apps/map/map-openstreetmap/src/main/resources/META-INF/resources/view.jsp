@@ -13,6 +13,7 @@ double latitude = (Double)request.getAttribute("liferay-map:map:latitude");
 double longitude = (Double)request.getAttribute("liferay-map:map:longitude");
 String name = (String)request.getAttribute("liferay-map:map:name");
 String points = (String)request.getAttribute("liferay-map:map:points");
+String tileURI = (String)request.getAttribute("liferay-map:map:openstreetmap:tileuri");
 
 name = AUIUtil.getNamespace(liferayPortletRequest, liferayPortletResponse) + name;
 %>
@@ -50,6 +51,8 @@ name = AUIUtil.getNamespace(liferayPortletRequest, liferayPortletResponse) + nam
 			"name", HtmlUtil.escapeJS(name)
 		).put(
 			"portletId", portletDisplay.getId()
+		).put(
+			"tileURI", tileURI
 		).build()
 	%>'
 	module="{App} from map-openstreetmap"
