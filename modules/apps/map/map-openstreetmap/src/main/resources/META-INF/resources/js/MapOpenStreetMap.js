@@ -45,8 +45,6 @@ class MapOpenStreetMap extends MapBase {
 			...this._STATE_,
 			tileURI,
 		};
-
-		this._map = null;
 	}
 
 	/**
